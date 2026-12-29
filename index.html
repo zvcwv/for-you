@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>❤️</title>
+<style>html,body{height:100%;margin:0;background:#0c0b2a;color:#fff;font:600 18px system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}p{padding:0 24px}</style></head>
+<body><p id="m">Загрузка…</p><script>
+(async()=>{const m=document.getElementById('m');let step='key';
+try{const h=location.hash.slice(1);if(!/^[\w-]{43}$/.test(h))throw 0;
+const raw=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+step='net';const r=await fetch('site.bin?v=fdd6235eb5fd610a6990237a');if(!r.ok)throw 0;
+const total=17734055,buf=new Uint8Array(total),rd=r.body.getReader();let n=0;
+for(;;){const{done,value}=await rd.read();if(done)break;buf.set(value,n);n+=value.length;m.textContent='Загрузка… '+Math.round(n/total*100)+'%'}
+if(n!==total)throw 0;
+step='key';const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},k,buf.subarray(12));
+step='old';const html=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(html);document.close()}
+catch(e){m.textContent={key:'Ссылка неполная. Откройте её целиком, вместе с частью после #.',net:'Не удалось загрузить. Проверьте интернет и обновите страницу.',old:'Обновите браузер и откройте ссылку ещё раз.'}[step]}})();
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
